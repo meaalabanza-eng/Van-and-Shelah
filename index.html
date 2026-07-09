@@ -63,7 +63,13 @@
       stroke: #d4af37 !important;
       stroke-width: 4 !important;
       filter: drop-shadow(0 0 12px rgba(212,175,55,0.8));
+      
     }
+    /* ⭐ TABLE GLOW — Soft Gold */
+.table-glow {
+  filter: drop-shadow(0 0 12px rgba(212,175,55,0.8));
+}
+
   </style>
 </head>
 
@@ -920,19 +926,31 @@
     document.getElementById("details-section").style.display = "block";
   }
 
-  /* ⭐ INLINE SVG HIGHLIGHT — ALWAYS WORKS ⭐ */
-  function highlightSeat(seatId) {
-    const svg = document.querySelector("#map-container svg");
-    if (!svg) return;
+ function highlightSeat(seatId) {
+  const svg = document.querySelector("#map-container svg");
+  if (!svg) return;
 
-    svg.querySelectorAll("ellipse, circle, rect").forEach(el => {
-      el.classList.remove("highlight");
-    });
+  // Remove previous highlights and glows
+  svg.querySelectorAll("ellipse, circle, rect").forEach(el => {
+    el.classList.remove("highlight");
+    el.classList.remove("table-glow");
+  });
 
-    const seat = svg.querySelector(`#${seatId}`);
-    if (seat) {
-      seat.classList.add("highlight");
-      seat.scrollIntoView({ behavior: "smooth", block: "center" });
+  // Highlight the seat
+  const seat = svg.querySelector(`#${seatId}`);
+  if (seat) {
+    seat.classList.add("highlight");
+    seat.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // Glow the table
+  const tableId = seatToTable[seatId];
+  const table = svg.querySelector(`#${tableId}`);
+  if (table) {
+    table.classList.add("table-glow");
+  }
+}
+
     }
   }
 </script>
