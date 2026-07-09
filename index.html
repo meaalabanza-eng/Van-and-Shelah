@@ -936,6 +936,16 @@
     el.classList.remove("table-glow");
   });
 
+ function highlightSeat(seatId) {
+  const svg = document.querySelector("#map-container svg");
+  if (!svg) return;
+
+  // Remove previous highlights and glows
+  svg.querySelectorAll("*").forEach(el => {
+    el.classList.remove("highlight");
+    el.classList.remove("table-glow");
+  });
+
   // Highlight the seat
   const seat = svg.querySelector(`#${seatId}`);
   if (seat) {
@@ -946,8 +956,14 @@
   // Glow the table
   const tableId = seatToTable[seatId];
   const table = svg.querySelector(`#${tableId}`);
+
   if (table) {
-    table.classList.add("table-glow");
+    // If table is a group, glow its first visible shape
+    const shape = table.querySelector("rect, ellipse, circle, path") || table;
+    shape.classList.add("table-glow");
+  }
+}
+
   }
 }
 
